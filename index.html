@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生日快乐！编程学员</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            background: linear-gradient(135deg, #1a2a6c, #3a7bd5, #00d2ff);
+            color: #fff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .wechat-tip {
+            display: none;
+            background: #ffde5f;
+            color: #333;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        header {
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 0px #1a2a6c;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            animation: colorChange 5s infinite alternate;
+        }
+        
+        .subtitle {
+            font-size: 1.6rem;
+            color: #d4f1f9;
+            margin-bottom: 20px;
+        }
+        
+        .cake-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 40px;
+        }
+        
+        .cake {
+            font-size: 160px;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 8px 8px rgba(0,0,0,0.2));
+            animation: bounce 2s infinite alternate;
+        }
+        
+        .cake-plate {
+            width: 220px;
+            height: 15px;
+            background: linear-gradient(to right, #e0e0e0, #f5f5f5, #e0e0e0);
+            border-radius: 10px;
+            margin: -20px auto 0;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .candles {
+            position: absolute;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+        
+        .candle {
+            width: 10px;
+            height: 45px;
+            background: linear-gradient(to right, #3a7bd5, #00d2ff, #3a7bd5);
+            border-radius: 8px 8px 0 0;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .flame {
+            width: 20px;
+            height: 35px;
+            background: radial-gradient(ellipse at center, #ffde5f 0%, #ff7e5f 70%, #ff3d3d 100%);
+            border-radius: 50% 50% 20% 20%;
+            margin: 0 auto 5px;
+            animation: flicker 1.5s infinite alternate;
+        }
+        
+        .wishes {
+            background: rgba(26, 42, 108, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #3a7bd5;
+        }
+        
+        .wishes::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(to right, #3a7bd5, #00d2ff, #3a7bd5);
+        }
+        
+        .wish-text {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: left;
+            position: relative;
+            padding-left: 25px;
+        }
+        
+        .wish-text::before {
+            content: """;
+            font-size: 3rem;
+            position: absolute;
+            left: -10px;
+            top: -15px;
+            color: #00d2ff;
+        }
+        
+        .code-joke {
+            background: #1a2a6c;
+            color: white;
+            padding: 18px;
+            border-radius: 12px;
+            margin: 30px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            text-align: left;
+            position: relative;
+            border: 2px solid #3a7bd5;
+            overflow-x: auto;
+        }
+        
+        .code-joke::before {
+            content: "# Python祝福";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #3a7bd5;
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        
+        .code-joke .keyword {
+            color: #ff7e5f;
+        }
+        
+        .code-joke .function {
+            color: #ffde5f;
+        }
+        
+        .code-joke .string {
+            color: #9be3de;
+        }
+        
+        .code-joke .comment {
+            color: #8ac6d1;
+        }
+        
+        .birthday-button {
+            background: linear-gradient(to right, #3a7bd5, #00d2ff);
+            border: none;
+            padding: 14px 35px;
+            font-size: 1.3rem;
+            border-radius: 45px;
+            color: white;
+            cursor: pointer;
+            margin: 20px 0;
+            font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            font-weight: bold;
+            display: inline-block;
+        }
+        
+        .birthday-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            background: linear-gradient(to right, #00d2ff, #3a7bd5);
+        }
+        
+        .balloons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin: 40px 0;
+            flex-wrap: wrap;
+        }
+        
+        .balloon {
+            width: 45px;
+            height: 55px;
+            border-radius: 50%;
+            animation: float 8s infinite ease-in-out;
+        }
+        
+        .balloon:nth-child(1) {
+            background: radial-gradient(circle at 30% 30%, #3a7bd5, #1a2a6c);
+            animation-delay: 0s;
+        }
+        
+        .balloon:nth-child(2) {
+            background: radial-gradient(circle at 30% 30%, #00d2ff, #3a7bd5);
+            animation-delay: 1s;
+        }
+        
+        .balloon:nth-child(3) {
+            background: radial-gradient(circle at 30% 30%, #ff7e5f, #1a2a6c);
+            animation-delay: 2s;
+        }
+        
+        .balloon:nth-child(4) {
+            background: radial-gradient(circle at 30% 30%, #ffde5f, #ff7e5f);
+            animation-delay: 3s;
+        }
+        
+        footer {
+            margin-top: 50px;
+            font-size: 1.1rem;
+            color: #d4f1f9;
+        }
+        
+        /* 动画效果 */
+        @keyframes bounce {
+            from { transform: translateY(0px); }
+            to { transform: translateY(-15px); }
+        }
+        
+        @keyframes flicker {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(0.8); opacity: 0.8; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(5deg); }
+        }
+        
+        @keyframes colorChange {
+            0% { color: #3a7bd5; }
+            33% { color: #00d2ff; }
+            66% { color: #ffde5f; }
+            100% { color: #ff7e5f; }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.8rem; }
+            .subtitle { font-size: 1.3rem; }
+            .cake { font-size: 130px; }
+            .wish-text { font-size: 1.1rem; }
+            .cake-container { width: 240px; height: 240px; }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 2.3rem; }
+            .subtitle { font-size: 1.1rem; }
+            .cake { font-size: 110px; }
+            .cake-container { width: 200px; height: 200px; }
+            .balloon { width: 40px; height: 50px; }
+            .birthday-button { padding: 12px 30px; font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="wechat-tip" id="wechatTip">
+            提示：如果页面显示不正常，请点击右上角"..."，选择"在浏览器打开"
+        </div>
+        
+        <header>
+            <h1>生日快乐！</h1>
+            <p class="subtitle">祝我们的编程学员代码无bug，快乐永相随！</p>
+        </header>
+        
+        <div class="cake-container">
+            <div class="candles">
+                <div class="flame"></div>
+                <div class="candle"></div>
+            </div>
+            <div class="cake">🎂</div>
+            <div class="cake-plate"></div>
+        </div>
+        
+        <div class="balloons">
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+            <div class="balloon"></div>
+        </div>
+        
+        <div class="wishes">
+            <p class="wish-text">亲爱的编程学员，愿你的代码永远没有bug，愿你的程序运行顺畅无阻！在这个特别的日子里，祝你生日快乐，愿你的编程之路越走越宽广，技能越来越精湛！</p>
+            <p class="wish-text">愿你的生活像优雅的代码一样简洁明了，愿你的未来如完美算法般精准实现！再次祝你生日快乐！</p>
+        </div>
+        
+        <div class="code-joke">
+            <span class="keyword">class</span> <span class="function">BirthdayWish</span>:<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">def</span> <span class="function">__init__</span>(<span class="keyword">self</span>, name):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">self</span>.name = name<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">self</span>.happiness = 100  <span class="comment"># 初始化幸福值</span><br>
+            <br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">def</span> <span class="function">celebrate</span>(<span class="keyword">self</span>):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">for</span> i <span class="keyword">in</span> range(3):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(<span class="string">"Happy Birthday!"</span>)<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print(<span class="string">f"Dear {self.name}, may your code always be bug-free!"</span>)<br>
+            <br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">def</span> <span class="function">make_wish</span>(<span class="keyword">self</span>):<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="keyword">return</span> <span class="string">"I wish for infinite coding skills and endless pizza!"</span><br>
+            <br>
+            <span class="comment"># 创建生日祝福实例</span><br>
+            my_wish = BirthdayWish(<span class="string">"编程学员"</span>)<br>
+            my_wish.celebrate()<br>
+            print(my_wish.make_wish())
+        </div>
+        
+        <button class="birthday-button" onclick="celebrate()">点击庆祝生日！</button>
+        
+        <footer>
+            <p>Made with ❤️ for all coding students | 祝所有编程学员生日快乐！</p>
+        </footer>
+    </div>
+
+    <script>
+        // 检测是否在微信中打开
+        function isWeChat() {
+            var ua = navigator.userAgent.toLowerCase();
+            return ua.indexOf('micromessenger') !== -1;
+        }
+        
+        if (isWeChat()) {
+            document.getElementById('wechatTip').style.display = 'block';
+        }
+        
+        function celebrate() {
+            // 创建彩带效果
+            for (let i = 0; i < 30; i++) {
+                createConfetti();
+            }
+            
+            // 显示祝福消息
+            alert('生日快乐！愿你的代码永远运行顺畅！🎉');
+            
+            // 蛋糕动画效果
+            const cake = document.querySelector('.cake');
+            cake.style.transform = 'scale(1.2)';
+            setTimeout(() => {
+                cake.style.transform = 'scale(1)';
+            }, 300);
+        }
+        
+        function createConfetti() {
+            const colors = ['#3a7bd5', '#00d2ff', '#ffde5f', '#ff7e5f', '#1a2a6c'];
+            const confetti = document.createElement('div');
+            confetti.style.position = 'fixed';
+            confetti.style.width = '12px';
+            confetti.style.height = '12px';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.top = '-20px';
+            confetti.style.zIndex = 1000;
+            confetti.style.opacity = '0.9';
+            document.body.appendChild(confetti);
+            
+            // 动画
+            const animation = confetti.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(100vh) rotate(${Math.random() * 360}deg)`, opacity: 0.5 }
+            ], {
+                duration: Math.random() * 3000 + 2000,
+                easing: 'cubic-bezier(0.1, 0.2, 0.8, 0.9)'
+            });
+            
+            animation.onfinish = () => confetti.remove();
+        }
+    </script>
+</body>
+</html>
